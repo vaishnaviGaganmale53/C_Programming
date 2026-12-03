@@ -1,0 +1,78 @@
+/*
+
+2
+Accept N numbers from the user and return the difference between the frequency (count) of even numbers and the frequency (count) of odd numbers present in the given array.
+
+Input:  N: 7
+Elements: 85 66 3 80 93 88 90
+
+Output:  1 (4 - 3)
+
+*/
+
+
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int Frequency(int Arr[], int iLength)
+{
+    int iCnt = 0;
+    int iEvenFrequency = 0;
+    int iOddFrequency = 0;
+
+    for(iCnt = 0; iCnt < iLength; iCnt++)
+    {
+        if(Arr[iCnt] % 2 == 0)
+        {
+            iEvenFrequency++;
+        }
+        else
+        {
+            iOddFrequency++;
+        }
+    }
+
+    return (iEvenFrequency - iOddFrequency);
+}
+
+int main()
+{
+    int iSize = 0;
+    int iRet = 0;
+    int iCnt = 0;
+    int *p = NULL;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &iSize);
+
+    if(iSize <= 0)
+    {
+        printf("Invalid number of elements\n");
+        return -1;
+    }
+
+    p = (int*)malloc(iSize * sizeof(int));
+
+    if(p == NULL)
+    {
+        printf("Unable to allocate memory\n");
+        return -1;
+    }
+
+    printf("Enter %d elements:\n", iSize);
+
+    for(iCnt = 0; iCnt < iSize; iCnt++)
+    {
+        printf("Enter element %d: ", iCnt + 1);
+        scanf("%d", &p[iCnt]);
+    }
+
+    iRet = Frequency(p, iSize);
+
+    printf("Result is: %d\n", iRet);
+
+    free(p);
+
+    return 0;
+}
